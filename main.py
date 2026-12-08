@@ -73,7 +73,7 @@ class StudentUpdate(BaseModel):
     name    : str | None = Field(None, min_length=2, max_length=50)
     age     : int | None = Field(None, gt=0, le=100)
     email   : EmailStr | None = None
-    course: str = Field(..., min_length=1, max_length=50)
+    course: str | None = Field(..., min_length=1, max_length=50)
     marks   : int | None = Field(None, ge=0, le=100)
 
     @field_validator("name")
@@ -197,6 +197,12 @@ def update_student(update_student: StudentUpdate,
         exclude_none=True
         )
 
+    if not changes:
+        raise HTTPException(
+            status_code=400,
+            detail="At least one field must be provided."
+        )
+
     for key, value in changes.items():
         setattr(db_student, key, value)
 
@@ -206,7 +212,7 @@ def update_student(update_student: StudentUpdate,
         db.rollback()
         raise HTTPException(
             status_code=409, 
-            detail=f"Email {update_student.email} is already used by another student")
+            detail="Email already exists")
 
     db.refresh(db_student)
 
