@@ -285,6 +285,10 @@ The frontend's production API base is configured in `frontend/index.html`. The c
 
 The local frontend selects the local API URL automatically, so the deployed frontend/backend/database and local frontend/backend/database remain separate.
 
+## AI assistance
+
+AI coding tools were used to assist with generating the frontend code. I integrated the frontend with the FastAPI backend and tested the application end to end. The AI-generated frontend code was not independently reviewed line by line.
+
 ## Current limitations
 
 - The application does not implement user authentication or role-based access control.
