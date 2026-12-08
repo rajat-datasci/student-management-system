@@ -2,6 +2,10 @@
 
 A full-stack student records application built with **FastAPI, PostgreSQL, SQLAlchemy, and a plain HTML/CSS/JavaScript frontend**. It supports student record management, server-side filtering and pagination, and a dashboard for reviewing academic performance.
 
+**Live Demo:** `[FRONTEND_URL]`  
+**API Documentation:** https://fastapi-and-postgres-vnif.onrender.com/docs  
+**GitHub Repository:** https://github.com/rajat-datasci/fastapi-and-postgres
+
 ## Features
 
 - Create, retrieve, update, and delete student records through REST APIs.
