@@ -73,7 +73,7 @@ class StudentUpdate(BaseModel):
     name    : str | None = Field(None, min_length=2, max_length=50)
     age     : int | None = Field(None, gt=0, le=100)
     email   : EmailStr | None = None
-    course: str | None = Field(..., min_length=1, max_length=50)
+    course: str | None = Field(None, min_length=1, max_length=50)
     marks   : int | None = Field(None, ge=0, le=100)
 
     @field_validator("name")
