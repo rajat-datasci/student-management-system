@@ -1,8 +1,8 @@
 /*
  * Northstar Student Records UI
- * Uses the FastAPI endpoints already present in the supplied backend.
- * To point this UI at a different API host, define window.STUDENT_API_BASE
- * before this file loads. When served by FastAPI, the same-origin default is used.
+ * Uses the FastAPI REST endpoints for student records.
+ * Define window.STUDENT_API_BASE before this file loads to override the API host.
+ * Otherwise, local hosts use the local API and deployed hosts use the Render API.
  */
 
 (() => {
