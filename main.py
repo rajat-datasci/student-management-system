@@ -54,11 +54,11 @@ class StudentDB(Base):
 Base.metadata.create_all(bind=engine)
 
 class StudentCreate(BaseModel):
-    id      : str = Field(..., examples=["S001"])
+    id: str = Field(..., min_length=1, max_length=50, examples=["S001"])
     name    : str = Field(..., min_length=2, max_length=50)
     age     : int = Field(..., gt=0, le=100)
     email   : EmailStr 
-    course  : str = Field(..., max_length=50)
+    course: str = Field(..., min_length=1, max_length=50)
     marks   : int = Field(..., ge=0, le=100)
 
     @field_validator("name")
@@ -73,7 +73,7 @@ class StudentUpdate(BaseModel):
     name    : str | None = Field(None, min_length=2, max_length=50)
     age     : int | None = Field(None, gt=0, le=100)
     email   : EmailStr | None = None
-    course  : str | None = Field(None, max_length=50)
+    course: str = Field(..., min_length=1, max_length=50)
     marks   : int | None = Field(None, ge=0, le=100)
 
     @field_validator("name")
@@ -251,7 +251,7 @@ def get_all(
                                   description="Order By Ascending or Descending"),
     page:       int =       Query(1, ge=1, 
                                   description="Which page you want (starting from 1)"),
-    limit:      int =       Query(2, ge=1, le=100,
+    limit:      int =       Query(10, ge=1, le=100,
                                   description="How many students on one page(1 to 100)"),
     db:         Session = Depends(get_db)
 ):
