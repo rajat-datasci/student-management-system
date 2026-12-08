@@ -11,6 +11,12 @@ load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
+if not DATABASE_URL:
+    raise RuntimeError(
+        "DATABASE_URL is not configured. "
+        "Set it in your .env file or deployment environment."
+    )
+
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace(
         "postgres://",
@@ -24,7 +30,10 @@ elif DATABASE_URL.startswith("postgresql://"):
         1
     )
 
-engine = create_engine(DATABASE_URL)
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True
+)
 
 with engine.connect() as conn:
     version = conn.execute(text("SELECT version()")).scalar()
@@ -132,7 +141,7 @@ app.add_middleware(
 )
 
 
-@app.get("/student/{student_id}", 
+@app.get("/students/{student_id}", 
          response_model=StudentResponse, 
          tags=["GET ROUTE"])
 def get_student(
@@ -147,7 +156,7 @@ def get_student(
 
     return student
 
-@app.post("/CreateStudent", 
+@app.post("/students", 
           response_model=StudentResponse, 
           status_code=201,
           tags=["POST ROUTE"])
@@ -171,7 +180,7 @@ def create_student(student: StudentCreate,
 
     return new_student
 
-@app.patch('/UpdateStudent/{student_id}',
+@app.patch('/students/{student_id}',
            response_model=StudentResponse,
            tags=["PATCH (Partial Update) ROUTE"])
 def update_student(update_student: StudentUpdate,
@@ -203,7 +212,7 @@ def update_student(update_student: StudentUpdate,
 
     return db_student
 
-@app.delete("/DeleteStudent/{student_id}",
+@app.delete("/students/{student_id}",
             tags=["DELETE ROUTE"])
 def delete_student(                  
     student_id: str = Path(..., description="The ID of the student"),

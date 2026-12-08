@@ -5,3 +5,5 @@ venv/
 .venv/
 .git/
 docker_guide.txt
+playground.py
+students.json

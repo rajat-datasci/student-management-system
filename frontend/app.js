@@ -39,6 +39,7 @@ const API_BASE = (
   const $ = (id) => document.getElementById(id);
   const elements = {
     sidebar: $('sidebar'), mobileScrim: $('mobileScrim'), menuButton: $('menuButton'),
+    apiDocsLink: $('apiDocsLink'),
     sidebarStatus: $('sidebarStatus'), todayLabel: $('todayLabel'), navCount: $('navCount'),
     totalStudents: $('totalStudents'), averageMarks: $('averageMarks'),
     strongPerformers: $('strongPerformers'), courseCount: $('courseCount'),
@@ -432,13 +433,13 @@ const API_BASE = (
     setFormError('');
     try {
       if (state.modalMode === 'edit' && state.activeStudent) {
-        await apiRequest(`/UpdateStudent/${encodeURIComponent(state.activeStudent.id)}`, {
+        await apiRequest(`/students/${encodeURIComponent(state.activeStudent.id)}`, {
           method: 'PATCH', body: JSON.stringify(payload),
         });
         closeStudentModal();
         showToast('Student updated', `${payload.name}’s record has been updated.`);
       } else {
-        await apiRequest('/CreateStudent', { method: 'POST', body: JSON.stringify(payload) });
+        await apiRequest('/students', { method: 'POST', body: JSON.stringify(payload) });
         closeStudentModal();
         showToast('Student added', `${payload.name} has been added to your directory.`);
       }
@@ -455,7 +456,7 @@ const API_BASE = (
     const confirmed = window.confirm(`Delete ${student.name} (${student.id})? This action cannot be undone.`);
     if (!confirmed) return;
     try {
-      await apiRequest(`/DeleteStudent/${encodeURIComponent(student.id)}`, { method: 'DELETE' });
+      await apiRequest(`/students/${encodeURIComponent(student.id)}`, { method: 'DELETE' });
       showToast('Student deleted', `${student.name} has been removed from your records.`);
       const pages = Math.max(1, Math.ceil((state.total - 1) / state.limit));
       if (state.page > pages) state.page = pages;
@@ -613,6 +614,7 @@ const API_BASE = (
       weekday: 'short', month: 'short', day: 'numeric',
     }).format(new Date());
     bindEvents();
+    elements.apiDocsLink.href = `${API_BASE}/docs`;
     loadStudents();
   }
 
